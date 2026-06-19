@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ALERP Personas and Workflows</title>
+    <meta
+      name="description"
+      content="A simple business overview of ALERP personas, roles, and workflows for project leadership."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">ALERP Project Brief</p>
+        <h1>Who uses this ERP, and how work moves through it</h1>
+        <p class="hero-copy">
+          ALERP is a project-execution ERP for facade, glazing, and aluminium
+          construction work. It is built more around planning, material control,
+          site measurement, store issue, and production progress than around
+          classic finance workflows.
+        </p>
+
+        <div class="hero-panels">
+          <section class="hero-panel">
+            <h2>Core flow</h2>
+            <p>
+              Project <span>&rarr;</span> Work Order <span>&rarr;</span> Phase
+              <span>&rarr;</span> Survey <span>&rarr;</span> Job Card
+              <span>&rarr;</span> MML <span>&rarr;</span> MIN/PIN
+            </p>
+          </section>
+
+          <section class="hero-panel">
+            <h2>Simple way to think about it</h2>
+            <p>
+              The system starts with commercial scope, converts it into
+              executable packages, measures site reality, plans materials,
+              reserves or buys stock, issues materials, and records what has
+              actually been produced or dispatched.
+            </p>
+          </section>
+        </div>
+
+        <nav class="section-nav" aria-label="Page sections">
+          <a href="#mental-model">Mental Model</a>
+          <a href="#personas">Personas</a>
+          <a href="#workflow">Workflow</a>
+          <a href="#terms">Key Terms</a>
+        </nav>
+      </header>
+
+      <main>
+        <section id="mental-model" class="content-section">
+          <div class="section-heading">
+            <p class="kicker">Mental Model</p>
+            <h2>What the application is really managing</h2>
+          </div>
+
+          <div class="two-column-grid">
+            <article class="info-card">
+              <h3>Commercial and planning side</h3>
+              <ul>
+                <li>Projects hold the client, site, coordinator, and status.</li>
+                <li>Work Orders hold the sold scope, typologies, quantities, rates, and value.</li>
+                <li>Phases break a work order into manageable execution packages.</li>
+                <li>Phase MMLs represent planned material demand for a phase.</li>
+              </ul>
+            </article>
+
+            <article class="info-card">
+              <h3>Execution and material side</h3>
+              <ul>
+                <li>Surveys capture measured site dimensions.</li>
+                <li>Job Cards represent execution batches for production or dispatch.</li>
+                <li>Job-card MMLs represent actual material need for that batch.</li>
+                <li>MIN tracks store issue, and PIN tracks production or dispatch progress.</li>
+              </ul>
+            </article>
+          </div>
+
+          <article class="callout-card">
+            <h3>Lead view</h3>
+            <p>
+              If you ever want to know where a job stands, follow this order:
+              <strong>Work Order scope</strong>, then <strong>Phase breakup</strong>,
+              then <strong>Survey reality</strong>, then <strong>Job Card execution</strong>,
+              then <strong>MML demand</strong>, then <strong>MIN issue</strong>, and finally
+              <strong>PIN completion</strong>.
+            </p>
+          </article>
+        </section>
+
+        <section id="personas" class="content-section">
+          <div class="section-heading">
+            <p class="kicker">Personas</p>
+            <h2>Who does what in ALERP</h2>
+          </div>
+
+          <div class="persona-grid">
+            <article class="persona-card accent-amber">
+              <h3>Admin</h3>
+              <p class="persona-summary">Cross-functional superuser and management fallback.</p>
+              <p class="persona-detail">
+                Can move across reporting, projects, procurement, stock, issue tracking, files,
+                and master data. Usually the broadest operational visibility role.
+              </p>
+            </article>
+
+            <article class="persona-card accent-blue">
+              <h3>Project Manager</h3>
+              <p class="persona-summary">Owns project setup and delivery tracking.</p>
+              <p class="persona-detail">
+                Works in projects, work orders, phases, surveys, job cards, and reports.
+                This role is closest to the end-to-end client delivery view.
+              </p>
+            </article>
+
+            <article class="persona-card accent-rust">
+              <h3>Estimation Manager</h3>
+              <p class="persona-summary">Turns scope into execution-ready quantities.</p>
+              <p class="persona-detail">
+                Strongly involved in project setup, scope assignment, survey interpretation,
+                job-card preparation, and MML creation.
+              </p>
+            </article>
+
+            <article class="persona-card accent-slate">
+              <h3>Procurement Manager</h3>
+              <p class="persona-summary">Owns material planning and stock control.</p>
+              <p class="persona-detail">
+                Manages item reference masters, procurement reports, allocations, purchase flow,
+                stock visibility, and file access around material operations.
+              </p>
+            </article>
+
+            <article class="persona-card accent-green">
+              <h3>Purchase Manager</h3>
+              <p class="persona-summary">Owns vendor buying and purchase entry.</p>
+              <p class="persona-detail">
+                Works with procurement reports, purchase records, item masters, allocations,
+                and management reports to ensure planned material is actually bought.
+              </p>
+            </article>
+
+            <article class="persona-card accent-plum">
+              <h3>Store Manager</h3>
+              <p class="persona-summary">Owns stock intake and material issue.</p>
+              <p class="persona-detail">
+                Maintains opening stock, sees issue details, assigns MIN to job cards, and
+                effectively controls what physically leaves the store.
+              </p>
+            </article>
+
+            <article class="persona-card accent-cyan">
+              <h3>Production Manager</h3>
+              <p class="persona-summary">Owns production or dispatch progress.</p>
+              <p class="persona-detail">
+                Primarily works on PIN tracking. This is the role that records actual execution
+                progress at job-card level for outer, shutter, and glass quantities.
+              </p>
+            </article>
+
+            <article class="persona-card accent-sand">
+              <h3>Contact Manager</h3>
+              <p class="persona-summary">Maintains external master data.</p>
+              <p class="persona-detail">
+                Manages client company contacts, other contacts, brands, and supplier records
+                used by the rest of the ERP.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="workflow" class="content-section">
+          <div class="section-heading">
+            <p class="kicker">Workflow</p>
+            <h2>Simplified end-to-end application flow</h2>
+          </div>
+
+          <div class="timeline">
+            <article class="timeline-step">
+              <div class="step-number">01</div>
+              <div class="step-body">
+                <h3>Set up the master data</h3>
+                <p class="step-owner">Main roles: Admin, Contact Manager, Procurement Manager, Store Manager</p>
+                <p>
+                  Before project execution starts, the business sets up brand contacts, suppliers,
+                  client company contacts, item reference codes, opening stock, and project files.
+                </p>
+              </div>
+            </article>
+
+            <article class="timeline-step">
+              <div class="step-number">02</div>
+              <div class="step-body">
+                <h3>Create the project and work order</h3>
+                <p class="step-owner">Main roles: Project Manager, Estimation Manager</p>
+                <p>
+                  A project is created with client, location, group, coordinator, type, and
+                  commercial status. Then one or more work orders are added with typologies,
+                  scope quantities, area, rates, and values.
+                </p>
+              </div>
+            </article>
+
+            <article class="timeline-step">
+              <div class="step-number">03</div>
+              <div class="step-body">
+                <h3>Break the work order into phases</h3>
+                <p class="step-owner">Main roles: Project Manager, Estimation Manager</p>
+                <p>
+                  The sold scope is split into execution phases. Each phase receives its own
+                  typology quantities and becomes the main operational package for the rest of the system.
+                </p>
+              </div>
+            </article>
+
+            <article class="timeline-step">
+              <div class="step-number">04</div>
+              <div class="step-body">
+                <h3>Capture surveys and group similar measurements</h3>
+                <p class="step-owner">Main roles: Estimation Manager, Project Team</p>
+                <p>
+                  Site dimensions are entered for phase items. The system groups similar measured
+                  sizes into modal models and exceptions so execution can be planned around actual site reality.
+                </p>
+              </div>
+            </article>
+
+            <article class="timeline-step">
+              <div class="step-number">05</div>
+              <div class="step-body">
+                <h3>Create job cards for execution batches</h3>
+                <p class="step-owner">Main roles: Project Manager, Estimation Manager, Production Team</p>
+                <p>
+                  A phase is converted into one or more job cards. Job cards represent the actual
+                  execution or dispatch batches the production side works against.
+                </p>
+              </div>
+            </article>
+
+            <article class="timeline-step">
+              <div class="step-number">06</div>
+              <div class="step-body">
+                <h3>Plan materials with MML, then procure or allocate</h3>
+                <p class="step-owner">Main roles: Estimation Manager, Procurement Manager, Purchase Manager</p>
+                <p>
+                  MMLs are created for profile, accessories, and glass. Phase MML is the planning
+                  view for a whole phase, while job-card MML is the actual requirement for a specific
+                  execution batch. Procurement, purchase entry, and item allocation all happen from here.
+                </p>
+              </div>
+            </article>
+
+            <article class="timeline-step">
+              <div class="step-number">07</div>
+              <div class="step-body">
+                <h3>Issue material and record production progress</h3>
+                <p class="step-owner">Main roles: Store Manager, Production Manager</p>
+                <p>
+                  Store creates or assigns MIN to issue material against the job card. Production
+                  then records PIN quantities for outer, shutter, and glass, which effectively shows
+                  how much of the job card is complete.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="content-section">
+          <div class="section-heading">
+            <p class="kicker">Status Logic</p>
+            <h2>How the system implicitly measures progress</h2>
+          </div>
+
+          <div class="three-column-grid">
+            <article class="metric-card">
+              <h3>Work Order progress</h3>
+              <p>
+                A work order is effectively complete when its scoped quantities have been fully
+                consumed into phases and then into job cards.
+              </p>
+            </article>
+
+            <article class="metric-card">
+              <h3>MML progress</h3>
+              <p>
+                An MML moves toward completion as its balance quantity reaches zero, meaning the
+                planned requirement has been fully covered or consumed.
+              </p>
+            </article>
+
+            <article class="metric-card">
+              <h3>Job Card progress</h3>
+              <p>
+                A job card is effectively complete when PIN balance quantities for outer, shutter,
+                and glass all drop to zero.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="terms" class="content-section">
+          <div class="section-heading">
+            <p class="kicker">Key Terms</p>
+            <h2>The words that matter most in ALERP</h2>
+          </div>
+
+          <div class="terms-grid">
+            <article class="term-card">
+              <h3>Work Order</h3>
+              <p>The sold scope from the client, broken into typologies, quantities, area, and value.</p>
+            </article>
+
+            <article class="term-card">
+              <h3>Phase</h3>
+              <p>An execution package carved out from a work order for better planning and control.</p>
+            </article>
+
+            <article class="term-card">
+              <h3>Survey</h3>
+              <p>The measured site dimensions that tell the team what the real field condition is.</p>
+            </article>
+
+            <article class="term-card">
+              <h3>Job Card</h3>
+              <p>The actual execution batch used by the production or dispatch side.</p>
+            </article>
+
+            <article class="term-card">
+              <h3>MML</h3>
+              <p>Material planning list for profile, accessories, and glass requirements.</p>
+            </article>
+
+            <article class="term-card">
+              <h3>MIN</h3>
+              <p>Material Issue Note: what store issues out for execution against a job card.</p>
+            </article>
+
+            <article class="term-card">
+              <h3>PIN</h3>
+              <p>Production Issue Note: what has actually progressed or been dispatched in production terms.</p>
+            </article>
+
+            <article class="term-card">
+              <h3>Allocation</h3>
+              <p>Material reserved from available stock before it is physically issued.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
